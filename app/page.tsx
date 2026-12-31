@@ -180,7 +180,7 @@ export default function Home() {
             track of. Less link chaos, more getting where you&apos;re going.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <SignUpButton>
+            <SignUpButton mode="modal">
               <Button size="lg" className="h-11 rounded-full px-6">
                 Make your first link
                 <ArrowRight aria-hidden="true" data-icon="inline-end" />
@@ -320,7 +320,7 @@ export default function Home() {
               <br className="hidden sm:block" /> work a little harder?
             </h2>
           </div>
-          <SignUpButton>
+          <SignUpButton mode="modal">
             <Button
               size="lg"
               variant="secondary"
