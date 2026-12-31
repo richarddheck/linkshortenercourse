@@ -4,7 +4,9 @@ import { Link2 } from 'lucide-react'
 import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Suspense } from 'react'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
+import { themeScript } from '@/lib/theme'
 import './globals.css'
 
 const geistSans = Geist({
@@ -29,7 +31,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
           <header className="border-b border-border/70 bg-background/90">
@@ -49,14 +58,15 @@ export default function RootLayout({
                 </Link>
               </nav>
               <div className="flex items-center gap-2">
+                <ThemeToggle />
                 <Suspense fallback={<div className="h-9 w-28" />}>
                   <Show when="signed-out">
-                    <SignInButton>
+                    <SignInButton mode="modal">
                       <Button variant="ghost" size="sm">
                         Log in
                       </Button>
                     </SignInButton>
-                    <SignUpButton>
+                    <SignUpButton mode="modal">
                       <Button size="sm" className="rounded-full px-4">
                         Get started
                       </Button>

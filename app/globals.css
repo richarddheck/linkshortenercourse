@@ -49,6 +49,18 @@
 }
 
 :root {
+  color-scheme: light;
+  --clerk-color-background: var(--card);
+  --clerk-color-foreground: var(--card-foreground);
+  --clerk-color-primary: var(--primary);
+  --clerk-color-primary-foreground: var(--primary-foreground);
+  --clerk-color-muted: var(--muted);
+  --clerk-color-muted-foreground: var(--muted-foreground);
+  --clerk-color-neutral: var(--foreground);
+  --clerk-color-input: var(--background);
+  --clerk-color-input-foreground: var(--foreground);
+  --clerk-color-ring: var(--ring);
+  --clerk-color-danger: var(--destructive);
   --background: oklch(0.985 0.015 95);
   --foreground: oklch(0.22 0.035 165);
   --card: oklch(0.998 0.008 95);
@@ -84,6 +96,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
