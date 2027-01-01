@@ -70,3 +70,13 @@ export async function deleteLinkById(userId: string, id: number) {
 
   return deleted.length > 0
 }
+
+export async function getLinkBySlug(slug: string) {
+  const [link] = await db
+    .select({ id: linksTable.id, originalUrl: linksTable.originalUrl })
+    .from(linksTable)
+    .where(eq(linksTable.slug, slug))
+    .limit(1)
+
+  return link ?? null
+}
